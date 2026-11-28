@@ -1,8 +1,11 @@
 # Журнал изменений
 
-Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/).
+Формат — [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/), версии — [SemVer](https://semver.org/lang/ru/):
+несовместимое изменение API, шаблона окна или ответа — новая старшая версия.
 
-## [4.0.0] — не выпущена
+## [1.0.0] — 2026-11-28
+
+Первая версия с номером: устанавливайте `composer require simflex/file-manager:^1.0` вместо `dev-master`.
 
 Пакет переписан: отдельный проект без зависимостей, свой интерфейс, безопасный API.
 
