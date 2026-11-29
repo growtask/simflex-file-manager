@@ -151,6 +151,17 @@ window.fileManager.close();
 `fileManagerPrivilege`, системные папки — `fileManagerProtectedDirs`, поиск ссылок — по текстовым колонкам базы.
 Подробнее — в документации Simflex CMS.
 
+## Тесты
+
+Из корня репозитория пакета выполните:
+
+```sh
+composer install
+composer test
+```
+
+PHPUnit проверяет API и загрузку через локальный сервер PHP во временной папке.
+
 ## Лицензия
 
 [MIT](LICENSE). Авторы: pf, Denis Glushkov, Arseniy Kosobryuhov, Andrey Timofeevich.
