@@ -254,6 +254,7 @@ $modal = fn(
                 </div>
                 <ul class="fm-compress" data-fm-compress-list></ul>
                 <label class="fm-check"><input type="checkbox" class="fm-check__input" data-fm-compress-remember>
+                    <span class="fm-check__box" aria-hidden="true"></span>
                     <span>Запомнить выбор до конца работы</span></label>
                 <div class="fm-modal__footer">
                     <button type="button" class="fm-button fm-button_gray fm-button_l"

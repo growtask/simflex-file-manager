@@ -1739,24 +1739,78 @@ button.fm-crumbs__item:active {
 }
 
 /* флажок (Switches/check-box): квадрат 20 со скруглением, отметка — цветом акцента */
+/* флажок — как Switches/check-box дизайн-системы (solid, s): квадрат 20, рамка 2 серая, отмеченный — синий
+   с белой галочкой; наведение на пустой — серая галочка, на отмеченный — светлее; кольцо фокуса — с клавиатуры */
 .fm-check {
-    display: flex;
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 14px;
+    gap: 10px;
+    width: fit-content;
+    font-size: 16px;
     line-height: 1.5;
-    color: var(--fm-desc);
+    color: var(--fm-text);
     cursor: pointer;
     user-select: none;
+    touch-action: manipulation;
 }
 
 .fm-check__input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    margin: 0;
+    opacity: 0;
+}
+
+.fm-check__box {
+    position: relative;
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-    margin: 0;
-    accent-color: var(--fm-accent);
-    cursor: pointer;
+    border: 2px solid var(--fm-medium);
+    border-radius: var(--fm-radius-xs);
+    transition: border-color var(--fm-base) var(--fm-ease), background-color var(--fm-base) var(--fm-ease);
+}
+
+.fm-check__box::after {
+    content: "";
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    width: 30%;
+    height: 50%;
+    border: solid var(--fm-white);
+    border-width: 0 1px 1px 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    transform-origin: center;
+    transition: transform var(--fm-base) var(--fm-ease);
+}
+
+.fm-check__input:checked ~ .fm-check__box {
+    border-color: var(--fm-accent);
+    background: var(--fm-accent);
+}
+
+.fm-check__input:checked ~ .fm-check__box::after {
+    transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .fm-check:hover .fm-check__input:not(:checked) ~ .fm-check__box::after {
+        border-color: var(--fm-medium);
+        transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
+    }
+
+    .fm-check:hover .fm-check__input:checked ~ .fm-check__box {
+        border-color: var(--fm-accent-light);
+        background: var(--fm-accent-light);
+    }
+}
+
+.fm-check__input:focus-visible ~ .fm-check__box {
+    outline: 2px solid var(--fm-accent);
+    outline-offset: 2px;
 }
 
 /* «Выбрать» в меню — только на сенсорных и узких экранах (на компьютере — галочка при наведении) */
